@@ -1,1 +1,108 @@
 
+    :root {
+      color-scheme: dark;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #080b14;
+      color: #eef0ff;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(ellipse at 50% 2%, rgba(52, 65, 110, 0.24), transparent 52%),
+        #080b14;
+    }
+
+    .shell {
+      width: min(calc(100vw - 28px), 1024px, calc((100vh - 48px) * 16 / 9));
+      padding: 18px 0;
+    }
+
+    .heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 0 4px 12px;
+    }
+
+    .eyebrow, .chapter {
+      margin: 0;
+      color: #818ba9;
+      font: 10px "Consolas", "Courier New", monospace;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 4px 0 0;
+      font-size: clamp(24px, 4vw, 34px);
+      font-weight: 650;
+      letter-spacing: -0.06em;
+      line-height: 1;
+    }
+
+    h1 span { color: #8794c5; font-weight: 400; }
+    .chapter { padding-bottom: 3px; white-space: nowrap; }
+
+    .frame {
+      overflow: hidden;
+      border: 1px solid rgba(151, 168, 220, 0.23);
+      border-radius: 10px;
+      background: #080d1b;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.42), 0 0 36px rgba(104, 132, 218, 0.08);
+      line-height: 0;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      cursor: none;
+      outline: none;
+      touch-action: none;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 18px;
+      padding: 12px 6px 0;
+      color: #8992ad;
+      font: 10px "Consolas", "Courier New", monospace;
+    }
+
+    .controls span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    kbd {
+      min-width: 20px;
+      padding: 3px 5px;
+      border: 1px solid rgba(137, 153, 198, 0.22);
+      border-radius: 4px;
+      background: rgba(99, 114, 157, 0.09);
+      color: #c9d1ee;
+      font: inherit;
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .shell { padding: 8px 0; }
+      .heading { align-items: center; }
+      .chapter { font-size: 8px; }
+      .controls { gap: 7px 10px; font-size: 9px; }
+    }
