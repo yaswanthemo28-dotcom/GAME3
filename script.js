@@ -1478,6 +1478,9 @@
       ctx.fillStyle = '#c9d3ec';
       ctx.font = '10px Consolas, monospace';
       ctx.fillText(`FOCUS ${Math.round((state.beamWidth - 0.12) / 0.2 * 100)}%`, 408, 50);
+      ctx.fillStyle = '#8591ae';
+      ctx.font = '8px Consolas, monospace';
+      ctx.fillText(`BEAM DRAIN x${LEVELS[state.levelIndex].energyDrain.toFixed(2)}`, 408, 65);
 
       ctx.fillStyle = '#8591ae';
       ctx.font = '9px Consolas, monospace';
@@ -1627,6 +1630,7 @@
         ctx.fillText(LEVELS[i].name, rect.x + 12, rect.y + 48, rect.w - 22);
         ctx.fillStyle = '#7f8ba8';
         ctx.font = '9px Consolas, monospace';
+        ctx.fillText(`BEAM x${LEVELS[i].energyDrain.toFixed(2)}`, rect.x + 12, rect.y + 67);
         ctx.fillText(progress.bestTimes[i] === null ? 'BEST --:--.-' : `BEST ${formatTime(progress.bestTimes[i])}`,
           rect.x + 12, rect.y + 82, rect.w - 22);
         ctx.fillText(`SHARDS ${progress.bestShards[i]} / 3`, rect.x + 12, rect.y + 104);
