@@ -1865,6 +1865,10 @@
           state.selectedLevel = state.levelIndex;
           state.mode = 'title';
           buildBackground(state.selectedLevel);
+        } else if (state.mode === 'complete') {
+          state.selectedLevel = state.levelIndex;
+          state.mode = 'title';
+          buildBackground(state.selectedLevel);
         }
         return;
       }
