@@ -9,6 +9,7 @@
     const JUMP_SPEED = 520;
     const COYOTE = 0.1;
     const JUMP_BUFFER = 0.1;
+    const MAX_COLLISION_STEP = 4;
     const SAVE_KEY = 'wisp-moonlight-save-v1';
 
     // Each stage is a self-contained, screen-sized data document.
@@ -898,33 +899,46 @@
       player.vy += GRAVITY * (jumpDown && player.vy < 0 ? 0.58 : 1) * dt;
       const solids = nearbySolids();
 
-      player.x = clamp(player.x + player.vx * dt, 0, W - player.w);
-      if (touchesDarkHazard(player)) return;
-      for (const block of solids) {
-        if (!overlaps(player, block)) continue;
-        player.x = player.vx > 0 ? block.x - player.w : block.x + block.w;
-        player.vx = 0;
+      const horizontalMovement = player.vx * dt;
+      const horizontalSteps = Math.max(1, Math.ceil(Math.abs(horizontalMovement) / MAX_COLLISION_STEP));
+      for (let i = 0; i < horizontalSteps; i += 1) {
+        player.x = clamp(player.x + horizontalMovement / horizontalSteps, 0, W - player.w);
+        if (touchesDarkHazard(player)) return;
+        for (const block of solids) {
+          if (!overlaps(player, block)) continue;
+          player.x = player.vx > 0 ? block.x - player.w : block.x + block.w;
+          player.vx = 0;
+          break;
+        }
       }
 
       const previousVelocity = player.vy;
-      player.y += player.vy * dt;
-      if (touchesDarkHazard(player)) return;
       player.grounded = false;
-      for (const block of solids) {
-        if (!overlaps(player, block)) continue;
-        if (player.vy > 0) {
-          player.y = block.y - player.h;
-          player.grounded = true;
-          player.vy = 0;
-          player.coyote = COYOTE;
-          if (previousVelocity > 285) {
-            player.squash = clamp(previousVelocity / 760, 0.22, 0.46);
-            state.cameraShake = Math.max(state.cameraShake, clamp(previousVelocity / 105, 2, 6));
+      const verticalMovement = player.vy * dt;
+      const verticalSteps = Math.max(1, Math.ceil(Math.abs(verticalMovement) / MAX_COLLISION_STEP));
+      for (let i = 0; i < verticalSteps; i += 1) {
+        player.y += verticalMovement / verticalSteps;
+        if (touchesDarkHazard(player)) return;
+        let collided = false;
+        for (const block of solids) {
+          if (!overlaps(player, block)) continue;
+          if (player.vy > 0) {
+            player.y = block.y - player.h;
+            player.grounded = true;
+            player.vy = 0;
+            player.coyote = COYOTE;
+            if (previousVelocity > 285) {
+              player.squash = clamp(previousVelocity / 760, 0.22, 0.46);
+              state.cameraShake = Math.max(state.cameraShake, clamp(previousVelocity / 105, 2, 6));
+            }
+          } else if (player.vy < 0) {
+            player.y = block.y + block.h;
+            player.vy = 0;
           }
-        } else if (player.vy < 0) {
-          player.y = block.y + block.h;
-          player.vy = 0;
+          collided = true;
+          break;
         }
+        if (collided) break;
       }
       if (player.grounded) player.coyote = COYOTE;
       if (player.y > H + 100) playDeath();
