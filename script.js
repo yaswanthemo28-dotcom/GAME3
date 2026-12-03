@@ -9,6 +9,7 @@
     const JUMP_SPEED = 520;
     const COYOTE = 0.1;
     const JUMP_BUFFER = 0.1;
+    const MAX_LIVES = 3;
     const MAX_COLLISION_STEP = 4;
     const SAVE_KEY = 'wisp-moonlight-save-v1';
 
@@ -201,6 +202,7 @@
       time: 0,
       runTime: 0,
       deaths: 0,
+      lives: MAX_LIVES,
       energy: 100,
       beamAngle: 0,
       beamWidth: 0.2,
@@ -433,6 +435,7 @@
       state.time = 0;
       state.runTime = 0;
       state.deaths = resetDeaths ? 0 : state.deaths;
+      state.lives = MAX_LIVES;
       state.energy = 100;
       state.beamWidth = 0.2;
       state.beamAngle = 0;
@@ -754,8 +757,9 @@
 
     function playDeath() {
       if (state.mode !== 'playing') return;
-      state.mode = 'dead';
-      state.deathTimer = 0.7;
+      state.lives = Math.max(0, state.lives - 1);
+      state.mode = state.lives === 0 ? 'lost' : 'dead';
+      state.deathTimer = state.mode === 'dead' ? 0.7 : 0;
       state.deaths += 1;
       spawnBurst(player.x + player.w / 2, player.y + player.h / 2, 22, '#acdfff', 150);
       state.cameraShake = 8;
@@ -1471,10 +1475,10 @@
 
       ctx.fillStyle = '#8591ae';
       ctx.font = '9px Consolas, monospace';
-      ctx.fillText('DEATHS', 620, 29);
+      ctx.fillText('LIVES', 620, 29);
       ctx.fillStyle = '#e5ebff';
       ctx.font = '15px Consolas, monospace';
-      ctx.fillText(String(state.deaths).padStart(2, '0'), 620, 52);
+      ctx.fillText(`${state.lives} / ${MAX_LIVES}`, 620, 52);
       ctx.fillStyle = '#8591ae';
       ctx.font = '9px Consolas, monospace';
       ctx.fillText('SPEEDRUN', 774, 29);
