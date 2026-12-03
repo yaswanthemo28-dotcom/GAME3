@@ -5,6 +5,7 @@
     const ctx = canvas.getContext('2d');
     const W = canvas.width;
     const H = canvas.height;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const GRAVITY = 1420;
     const JUMP_SPEED = 520;
     const COYOTE = 0.1;
@@ -568,6 +569,7 @@
     };
 
     function spawnBurst(x, y, count, color, speed = 120) {
+      if (prefersReducedMotion) count = Math.min(count, 4);
       for (let i = 0; i < count; i += 1) {
         const angle = random() * Math.PI * 2;
         const velocity = 24 + random() * speed;
@@ -767,7 +769,7 @@
       state.deathTimer = state.mode === 'dead' ? 0.7 : 0;
       state.deaths += 1;
       spawnBurst(player.x + player.w / 2, player.y + player.h / 2, 22, '#acdfff', 150);
-      state.cameraShake = 8;
+      state.cameraShake = prefersReducedMotion ? 0 : 8;
       audio.tone(115, 0.38, 0.1, 'triangle');
     }
 
@@ -952,7 +954,9 @@
             player.coyote = COYOTE;
             if (previousVelocity > 285) {
               player.squash = clamp(previousVelocity / 760, 0.22, 0.46);
-              state.cameraShake = Math.max(state.cameraShake, clamp(previousVelocity / 105, 2, 6));
+              if (!prefersReducedMotion) {
+                state.cameraShake = Math.max(state.cameraShake, clamp(previousVelocity / 105, 2, 6));
+              }
             }
           } else if (player.vy < 0) {
             player.y = block.y + block.h;
