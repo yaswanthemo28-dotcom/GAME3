@@ -1833,6 +1833,10 @@
           clearHeldInputs();
         } else if (state.mode === 'paused') {
           state.mode = 'playing';
+        } else if (state.mode === 'lost') {
+          state.selectedLevel = state.levelIndex;
+          state.mode = 'title';
+          buildBackground(state.selectedLevel);
         }
         return;
       }
@@ -1844,8 +1848,13 @@
         nextLevel();
         return;
       }
+      if (state.mode === 'lost' && ['Enter', 'Space'].includes(event.code)) {
+        startLevel(state.levelIndex);
+        return;
+      }
       if (event.code === 'KeyR' && !event.repeat &&
-          (state.mode === 'playing' || state.mode === 'paused' || state.mode === 'dead')) {
+          (state.mode === 'playing' || state.mode === 'paused' || state.mode === 'dead' ||
+            state.mode === 'lost')) {
         restartLevel();
         return;
       }
