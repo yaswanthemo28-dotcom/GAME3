@@ -1062,9 +1062,14 @@
         const mouseAim = pointer.inside
           ? ((pointer.y - H * 0.5) / (H * 0.5)) * 0.58
           : 0;
+        const aimDirection = Number(keys.has('KeyL')) - Number(keys.has('KeyJ'));
         const targetAngle = clamp(mouseAim + (e - q) * 0.68, -0.68, 0.68);
         state.beamAngle = lerp(state.beamAngle, targetAngle, 1 - Math.exp(-dt * 5));
-        state.moonX = lerp(state.moonX, pointer.x, 1 - Math.exp(-dt * 8));
+        if (aimDirection) {
+          state.moonX = clamp(state.moonX + aimDirection * 300 * dt, 0, W);
+        } else if (pointer.inside) {
+          state.moonX = lerp(state.moonX, pointer.x, 1 - Math.exp(-dt * 8));
+        }
         updateEnergy(dt);
         beams = buildBeams();
         updatePlatforms(dt);
