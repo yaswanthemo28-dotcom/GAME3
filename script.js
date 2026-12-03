@@ -1888,7 +1888,7 @@
       }
       if (event.code === 'KeyR' && !event.repeat &&
           (state.mode === 'playing' || state.mode === 'paused' || state.mode === 'dead' ||
-            state.mode === 'lost')) {
+            state.mode === 'complete' || state.mode === 'lost')) {
         restartLevel();
         return;
       }
