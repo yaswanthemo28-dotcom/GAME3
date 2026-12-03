@@ -20,6 +20,11 @@
       <canvas id="game" width="960" height="540" tabindex="0" aria-label="Game canvas">
         Your browser does not support HTML canvas.
       </canvas>
+      <div class="touch-controls" id="touch-controls" role="group" aria-label="Touch controls" hidden>
+        <button class="touch-control touch-left" type="button" data-touch-control="left" aria-label="Move left">←</button>
+        <button class="touch-control touch-right" type="button" data-touch-control="right" aria-label="Move right">→</button>
+        <button class="touch-control touch-jump" type="button" data-touch-control="jump" aria-label="Jump">JUMP</button>
+      </div>
     </section>
     <footer class="controls" aria-label="Controls">
       <span><kbd>A</kbd><kbd>D</kbd> / arrows move</span>
@@ -30,6 +35,7 @@
       <span><kbd>ESC</kbd> pause</span>
       <span><kbd>M</kbd> sound</span>
       <span><kbd>R</kbd> restart</span>
+      <span class="touch-hint">TOUCH move / jump / aim</span>
     </footer>
   </main>
 

@@ -54,12 +54,52 @@
     .chapter { padding-bottom: 3px; white-space: nowrap; }
 
     .frame {
+      position: relative;
       overflow: hidden;
       border: 1px solid rgba(151, 168, 220, 0.23);
       border-radius: 10px;
       background: #080d1b;
       box-shadow: 0 24px 80px rgba(0, 0, 0, 0.42), 0 0 36px rgba(104, 132, 218, 0.08);
       line-height: 0;
+    }
+
+    .touch-controls {
+      display: none;
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .touch-control {
+      position: absolute;
+      bottom: 14px;
+      display: grid;
+      place-items: center;
+      width: 58px;
+      height: 58px;
+      padding: 0;
+      border: 1px solid rgba(207, 227, 255, 0.42);
+      border-radius: 12px;
+      background: rgba(14, 20, 38, 0.72);
+      color: #e5ebff;
+      font: 600 22px "Consolas", "Courier New", monospace;
+      touch-action: none;
+      user-select: none;
+      pointer-events: auto;
+    }
+
+    .touch-control:active {
+      background: rgba(135, 161, 220, 0.48);
+      border-color: rgba(207, 227, 255, 0.84);
+    }
+
+    .touch-left { left: 16px; }
+    .touch-right { left: 84px; }
+
+    .touch-jump {
+      right: 16px;
+      width: 72px;
+      font-size: 12px;
     }
 
     canvas {
@@ -81,6 +121,8 @@
       color: #8992ad;
       font: 10px "Consolas", "Courier New", monospace;
     }
+
+    .touch-hint { display: none !important; }
 
     .controls span {
       display: inline-flex;
@@ -105,4 +147,9 @@
       .heading { align-items: center; }
       .chapter { font-size: 8px; }
       .controls { gap: 7px 10px; font-size: 9px; }
+    }
+
+    @media (hover: none) and (pointer: coarse) {
+      .touch-controls:not([hidden]) { display: block; }
+      .touch-hint { display: inline-flex !important; }
     }

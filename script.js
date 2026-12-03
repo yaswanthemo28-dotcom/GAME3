@@ -226,6 +226,12 @@
     };
     const pointer = { x: W * 0.5, y: H * 0.5, inside: false, down: false };
     const keys = new Set();
+    const touchInputs = {
+      left: new Set(),
+      right: new Set(),
+      jump: new Set()
+    };
+    const touchControls = document.getElementById('touch-controls');
     const particles = [];
     const dust = [];
     const stars = [];
@@ -867,8 +873,8 @@
 
     function updatePlayer(dt) {
       if (state.mode !== 'playing') return;
-      const left = keys.has('ArrowLeft') || keys.has('KeyA');
-      const right = keys.has('ArrowRight') || keys.has('KeyD');
+      const left = keys.has('ArrowLeft') || keys.has('KeyA') || touchInputs.left.size > 0;
+      const right = keys.has('ArrowRight') || keys.has('KeyD') || touchInputs.right.size > 0;
       const direction = Number(right) - Number(left);
       if (direction) {
         player.vx += direction * (player.grounded ? 1850 : 1450) * dt;
@@ -887,7 +893,8 @@
         player.stretch = 1;
         audio.jump();
       }
-      const jumpDown = keys.has('Space') || keys.has('KeyW') || keys.has('ArrowUp');
+      const jumpDown = keys.has('Space') || keys.has('KeyW') || keys.has('ArrowUp') ||
+        touchInputs.jump.size > 0;
       player.vy += GRAVITY * (jumpDown && player.vy < 0 ? 0.58 : 1) * dt;
       const solids = nearbySolids();
 
@@ -1652,6 +1659,12 @@
     }
 
     function draw() {
+      touchControls.hidden = state.mode !== 'playing';
+      if (touchControls.hidden) {
+        touchInputs.left.clear();
+        touchInputs.right.clear();
+        touchInputs.jump.clear();
+      }
       ui.play = null;
       ui.levelCards = [];
       if (state.mode === 'title') {
@@ -1727,6 +1740,28 @@
       }
     }, { passive: false });
 
+    for (const button of touchControls.querySelectorAll('[data-touch-control]')) {
+      const action = button.dataset.touchControl;
+      const pointers = touchInputs[action];
+      button.addEventListener('pointerdown', event => {
+        if (state.mode !== 'playing') return;
+        event.preventDefault();
+        const alreadyPressed = pointers.size > 0;
+        pointers.add(event.pointerId);
+        button.setPointerCapture(event.pointerId);
+        if (action === 'jump' && !alreadyPressed) player.jumpBuffer = JUMP_BUFFER;
+      });
+      const release = event => {
+        const wasPressed = pointers.delete(event.pointerId);
+        if (action === 'jump' && wasPressed && pointers.size === 0 && player.vy < -90) {
+          player.vy *= 0.52;
+        }
+      };
+      button.addEventListener('pointerup', release);
+      button.addEventListener('pointercancel', release);
+      button.addEventListener('lostpointercapture', release);
+    }
+
     window.addEventListener('keydown', event => {
       if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'Space'].includes(event.code)) event.preventDefault();
       if (event.code === 'KeyM' && !event.repeat) {
@@ -1769,7 +1804,12 @@
         player.vy *= 0.52;
       }
     });
-    window.addEventListener('blur', () => keys.clear());
+    window.addEventListener('blur', () => {
+      keys.clear();
+      touchInputs.left.clear();
+      touchInputs.right.clear();
+      touchInputs.jump.clear();
+    });
 
     buildBackground(0);
     function frame(timestamp) {
