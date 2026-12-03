@@ -258,6 +258,13 @@
     let staticCanvas;
     let staticContext;
 
+    function clearHeldInputs() {
+      keys.clear();
+      touchInputs.left.clear();
+      touchInputs.right.clear();
+      touchInputs.jump.clear();
+    }
+
     function rng(seed) {
       let value = seed >>> 0;
       return () => {
@@ -1791,7 +1798,7 @@
       if (event.code === 'Escape') {
         if (state.mode === 'playing') {
           state.mode = 'paused';
-          keys.clear();
+          clearHeldInputs();
         } else if (state.mode === 'paused') {
           state.mode = 'playing';
         }
@@ -1823,11 +1830,12 @@
         player.vy *= 0.52;
       }
     });
-    window.addEventListener('blur', () => {
-      keys.clear();
-      touchInputs.left.clear();
-      touchInputs.right.clear();
-      touchInputs.jump.clear();
+    window.addEventListener('blur', clearHeldInputs);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && state.mode === 'playing') {
+        state.mode = 'paused';
+        clearHeldInputs();
+      }
     });
 
     buildBackground(0);
