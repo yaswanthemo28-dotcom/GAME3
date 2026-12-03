@@ -1850,6 +1850,12 @@
         }
         return;
       }
+      if (state.mode === 'title' && ['ArrowLeft', 'ArrowRight'].includes(event.code)) {
+        const direction = event.code === 'ArrowRight' ? 1 : -1;
+        state.selectedLevel = clamp(state.selectedLevel + direction, 0, LEVELS.length - 1);
+        buildBackground(state.selectedLevel);
+        return;
+      }
       if (state.mode === 'title' && ['Enter', 'Space'].includes(event.code)) {
         startLevel(state.selectedLevel);
         return;
