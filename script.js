@@ -19,6 +19,7 @@
         name: 'The First Bridge',
         lesson: 'BASIC LIGHT BRIDGES',
         instruction: 'Keep the beam on platforms to make them solid.',
+        energyDrain: 1,
         palette: ['#0b1021', '#151c35', '#1a2035', '#11172a'],
         spawn: { x: 42, y: 468 },
         exit: { x: 900, y: 434, w: 42, h: 66 },
@@ -49,6 +50,7 @@
         name: 'Between the Stars',
         lesson: 'MID-AIR LIGHT SHIFTING',
         instruction: 'Light platforms before landing; aim while moving.',
+        energyDrain: 1.08,
         palette: ['#120d20', '#241a38', '#30223e', '#1c152d'],
         spawn: { x: 42, y: 468 },
         exit: { x: 900, y: 434, w: 42, h: 66 },
@@ -82,6 +84,7 @@
         name: 'The Unlit Keep',
         lesson: 'DISSOLVING SHADOW WALLS',
         instruction: 'Shine the beam on shadow barriers to clear them.',
+        energyDrain: 1.16,
         palette: ['#07151f', '#102b38', '#173747', '#0d202d'],
         spawn: { x: 42, y: 468 },
         exit: { x: 900, y: 434, w: 42, h: 66 },
@@ -116,6 +119,7 @@
         name: 'The Silver Angle',
         lesson: 'MIRROR REFLECTIONS',
         instruction: 'Steer the beam into mirrors to reflect the light.',
+        energyDrain: 1.24,
         palette: ['#1a0d1d', '#342038', '#48283c', '#21152c'],
         spawn: { x: 42, y: 468 },
         exit: { x: 900, y: 434, w: 42, h: 66 },
@@ -153,6 +157,7 @@
         name: 'The Last Moon',
         lesson: 'MIRRORS, PRISMS & SWITCHES',
         instruction: 'Use mirrors and prism splits to charge every switch.',
+        energyDrain: 1.32,
         palette: ['#11182b', '#273653', '#38405c', '#172139'],
         spawn: { x: 42, y: 468 },
         exit: { x: 900, y: 434, w: 42, h: 66 },
@@ -805,12 +810,13 @@
       const angleDelta = Math.abs(state.beamAngle - state.lastAngle);
       const movingBeam = movement > 0.45 || angleDelta > 0.003;
       const widthCost = Math.max(0, state.beamWidth - 0.2) * 18;
+      const difficulty = LEVELS[state.levelIndex].energyDrain;
       let change;
       if (movingBeam) {
         const rate = dt > 0 ? movement / dt : 0;
-        change = -(2.8 + Math.min(7, rate * 0.012) + widthCost) * dt;
+        change = -(2.8 + Math.min(7, rate * 0.012) + widthCost) * difficulty * dt;
       } else if (widthCost > 0) {
-        change = -widthCost * dt;
+        change = -widthCost * difficulty * dt;
       } else {
         change = 1.8 * dt;
       }
