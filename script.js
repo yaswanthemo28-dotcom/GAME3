@@ -1688,6 +1688,25 @@
       drawReticle();
     }
 
+    function drawLost() {
+      drawWorld();
+      drawOverlay('LIGHT LOST', LEVELS[state.levelIndex].name.toUpperCase());
+      const collected = shards.filter(shard => shard.collected).length;
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#b8c5e0';
+      ctx.font = '12px Consolas, monospace';
+      ctx.fillText(`TIME  ${formatTime(state.runTime)}     SHARDS  ${collected} / 3     DEATHS  ${state.deaths}`, W / 2, 240);
+      ui.retry = { x: 278, y: 278, w: 180, h: 50 };
+      ui.select = { x: 502, y: 278, w: 180, h: 50 };
+      button('RETRY CHAPTER', ui.retry, true);
+      button('CHAPTER SELECT', ui.select);
+      ctx.fillStyle = '#8997b4';
+      ctx.font = '10px Consolas, monospace';
+      ctx.fillText('ALL LIVES USED', W / 2, 367);
+      ctx.textAlign = 'left';
+      drawReticle();
+    }
+
     function draw() {
       touchControls.hidden = state.mode !== 'playing';
       if (touchControls.hidden) {
@@ -1703,6 +1722,8 @@
         drawPause();
       } else if (state.mode === 'complete') {
         drawComplete();
+      } else if (state.mode === 'lost') {
+        drawLost();
       } else {
         drawWorld();
         drawReticle();
@@ -1755,6 +1776,13 @@
       } else if (state.mode === 'complete') {
         if (hit(ui.next)) nextLevel();
         else if (hit(ui.replay)) startLevel(state.levelIndex);
+      } else if (state.mode === 'lost') {
+        if (hit(ui.retry)) startLevel(state.levelIndex);
+        else if (hit(ui.select)) {
+          state.selectedLevel = state.levelIndex;
+          state.mode = 'title';
+          buildBackground(state.selectedLevel);
+        }
       }
     }
 
