@@ -1841,6 +1841,13 @@
       button.addEventListener('lostpointercapture', release);
     }
 
+    touchControls.querySelector('[data-touch-action="pause"]').addEventListener('pointerdown', event => {
+      if (state.mode !== 'playing') return;
+      event.preventDefault();
+      state.mode = 'paused';
+      clearHeldInputs();
+    });
+
     window.addEventListener('keydown', event => {
       if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'Space'].includes(event.code)) event.preventDefault();
       if (event.code === 'KeyM' && !event.repeat) {

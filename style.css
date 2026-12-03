@@ -102,6 +102,15 @@
       font-size: 12px;
     }
 
+    .touch-pause {
+      top: 14px;
+      right: 16px;
+      bottom: auto;
+      width: 46px;
+      height: 40px;
+      font-size: 14px;
+    }
+
     canvas {
       display: block;
       width: 100%;
