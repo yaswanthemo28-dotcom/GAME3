@@ -932,6 +932,7 @@
           player.vx = 0;
           break;
         }
+        collectShards();
       }
 
       const previousVelocity = player.vy;
@@ -960,6 +961,7 @@
           collided = true;
           break;
         }
+        collectShards();
         if (collided) break;
       }
       if (player.grounded) player.coyote = COYOTE;
@@ -972,8 +974,7 @@
       }
     }
 
-    function updateInteractions(dt) {
-      if (state.mode !== 'playing') return;
+    function collectShards() {
       for (const shard of shards) {
         if (shard.collected || !overlaps(player, { ...shard, w: 18, h: 22 })) continue;
         const center = { x: shard.x + 9, y: shard.y + 11 };
@@ -984,6 +985,11 @@
           audio.pickup();
         }
       }
+    }
+
+    function updateInteractions(dt) {
+      if (state.mode !== 'playing') return;
+      collectShards();
 
       for (const crystalSwitch of switches) {
         if (crystalSwitch.charged) continue;
