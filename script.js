@@ -17,6 +17,7 @@
       {
         name: 'The First Bridge',
         lesson: 'BASIC LIGHT BRIDGES',
+        instruction: 'Keep the beam on platforms to make them solid.',
         palette: ['#0b1021', '#151c35', '#1a2035', '#11172a'],
         spawn: { x: 42, y: 468 },
         exit: { x: 900, y: 434, w: 42, h: 66 },
@@ -46,6 +47,7 @@
       {
         name: 'Between the Stars',
         lesson: 'MID-AIR LIGHT SHIFTING',
+        instruction: 'Light platforms before landing; aim while moving.',
         palette: ['#120d20', '#241a38', '#30223e', '#1c152d'],
         spawn: { x: 42, y: 468 },
         exit: { x: 900, y: 434, w: 42, h: 66 },
@@ -78,6 +80,7 @@
       {
         name: 'The Unlit Keep',
         lesson: 'DISSOLVING SHADOW WALLS',
+        instruction: 'Shine the beam on shadow barriers to clear them.',
         palette: ['#07151f', '#102b38', '#173747', '#0d202d'],
         spawn: { x: 42, y: 468 },
         exit: { x: 900, y: 434, w: 42, h: 66 },
@@ -111,6 +114,7 @@
       {
         name: 'The Silver Angle',
         lesson: 'MIRROR REFLECTIONS',
+        instruction: 'Steer the beam into mirrors to reflect the light.',
         palette: ['#1a0d1d', '#342038', '#48283c', '#21152c'],
         spawn: { x: 42, y: 468 },
         exit: { x: 900, y: 434, w: 42, h: 66 },
@@ -147,6 +151,7 @@
       {
         name: 'The Last Moon',
         lesson: 'MIRRORS, PRISMS & SWITCHES',
+        instruction: 'Use mirrors and prism splits to charge every switch.',
         palette: ['#11182b', '#273653', '#38405c', '#172139'],
         spawn: { x: 42, y: 468 },
         exit: { x: 900, y: 434, w: 42, h: 66 },
@@ -1480,16 +1485,16 @@
     }
 
     function drawLevelHints() {
-      if (state.levelIndex !== 0 || state.mode !== 'playing') return;
-      const alpha = 0.12 + (Math.sin(state.time * 0.8) + 1) * 0.07;
+      if (state.mode !== 'playing') return;
       ctx.save();
-      ctx.globalAlpha = alpha;
+      ctx.globalAlpha = state.runTime < 8 ? 0.9 : 0.62;
       ctx.fillStyle = '#d0d9f0';
-      ctx.font = '10px Consolas, monospace';
+      ctx.font = '9px Consolas, monospace';
       ctx.textAlign = 'center';
-      ctx.fillText('[A/D] MOVE', 375, 482);
-      ctx.fillText('[SPACE] JUMP', 525, 482);
-      ctx.fillText('[MOUSE] AIM MOON', 675, 482);
+      ctx.fillText(LEVELS[state.levelIndex].instruction, W / 2, 465);
+      if (state.levelIndex === 0 && state.runTime < 8) {
+        ctx.fillText('[A/D] MOVE   [SPACE] JUMP   [MOUSE] AIM', W / 2, 484);
+      }
       ctx.restore();
     }
 
